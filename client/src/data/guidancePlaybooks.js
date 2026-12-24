@@ -1,0 +1,213 @@
+export const EMERGENCY_DROPDOWN_OPTIONS = [
+  { value: 'medical', label: 'Medical Emergency / Severe Injury' },
+  { value: 'street_crime', label: 'Street Crime / Snatching / Robbery' },
+  { value: 'harassment', label: 'Harassment / Unsafe Following' },
+  { value: 'fire', label: 'Fire / Gas Leak' },
+  { value: 'road_accident', label: 'Road Traffic Accident' },
+  { value: 'domestic', label: 'Domestic / Family Emergency' },
+  { value: 'vehicle_breakdown', label: 'Vehicle Breakdown in Unsafe Area' },
+  { value: 'stranded_night', label: 'Lost / Stranded at Night' },
+  { value: 'flood_hazard', label: 'Flood / Natural Hazard' },
+  { value: 'custom', label: 'Other (Custom)' },
+];
+
+export const CATEGORY_META = {
+  medical: {
+    label: 'Medical Emergency / Severe Injury',
+    shortLabel: 'MED',
+    icon: 'bi-heart-pulse-fill',
+    description: 'Chest pain, severe injury, breathing trouble, fainting',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Rescue 1122', phone: '1122' },
+  },
+  street_crime: {
+    label: 'Street Crime / Snatching / Robbery',
+    shortLabel: 'CRIME',
+    icon: 'bi-shield-exclamation',
+    description: 'Snatching, armed threat, mugging, active robbery',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  harassment: {
+    label: 'Harassment / Unsafe Following',
+    shortLabel: 'HARASS',
+    icon: 'bi-person-exclamation',
+    description: 'Being followed, street harassment, unsafe commuter spot',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  security: {
+    label: 'Security / Threat',
+    shortLabel: 'SEC',
+    icon: 'bi-shield-exclamation',
+    description: 'Harassment, robbery, stalking, unsafe situation',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  fire: {
+    label: 'Fire / Gas Leak',
+    shortLabel: 'FIRE',
+    icon: 'bi-fire',
+    description: 'Smoke, building fire, electrical short-circuit, gas leak',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Fire 16', phone: '16' },
+  },
+  road_accident: {
+    label: 'Road Traffic Accident',
+    shortLabel: 'ACC',
+    icon: 'bi-car-front-fill',
+    description: 'Collision, pedestrian struck, overturned vehicle',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Edhi 115', phone: '115' },
+  },
+  domestic: {
+    label: 'Domestic / Family Emergency',
+    shortLabel: 'DOM',
+    icon: 'bi-house-exclamation-fill',
+    description: 'Urgent home threat or family safety crisis',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  vehicle_breakdown: {
+    label: 'Vehicle Breakdown in Unsafe Area',
+    shortLabel: 'VEH',
+    icon: 'bi-wrench-adjustable-circle-fill',
+    description: 'Car/bike breakdown in dark or isolated stretch',
+    badgeClass: 'bg-warning text-dark',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  stranded_night: {
+    label: 'Lost / Stranded at Night',
+    shortLabel: 'NIGHT',
+    icon: 'bi-moon-stars-fill',
+    description: 'Stranded without transport or safe shelter at night',
+    badgeClass: 'bg-warning text-dark',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  flood_hazard: {
+    label: 'Flood / Natural Hazard',
+    shortLabel: 'FLOOD',
+    icon: 'bi-water',
+    description: 'Urban flooding, downed live wires, structural hazard',
+    badgeClass: 'bg-warning text-dark',
+    helpline: { label: 'Rescue 1122', phone: '1122' },
+  },
+  safewalk_timeout: {
+    label: 'Safe Walk Auto-SOS',
+    shortLabel: 'SW',
+    icon: 'bi-clock-history',
+    description: 'Dead-man switch countdown expired without check-in',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+  custom: {
+    label: 'Custom Emergency',
+    shortLabel: 'SOS',
+    icon: 'bi-exclamation-diamond-fill',
+    description: 'Custom situation described by citizen',
+    badgeClass: 'bg-danger text-white',
+    helpline: { label: 'Police 15', phone: '15' },
+  },
+};
+
+export const PAKISTAN_HELPLINES = [
+  { name: 'Police', number: '15', icon: 'bi-shield-fill' },
+  { name: 'Rescue', number: '1122', icon: 'bi-truck' },
+  { name: 'Edhi', number: '115', icon: 'bi-hospital' },
+  { name: 'Fire Brigade', number: '16', icon: 'bi-fire' },
+];
+
+const SECURITY_PLAYBOOK = {
+  title: 'Calm Safety Steps (Security / Threat)',
+  subtitle: 'Your live GPS is streaming to dispatch. Stay calm and prioritize exit.',
+  steps: [
+    'Move toward a well-lit public place, shop, pharmacy, or police help desk.',
+    'Avoid isolated alleys or confrontation if you can leave safely.',
+    'Use "Escape Fake Call" or Stealth Calculator if keeping SOS open feels unsafe.',
+    'Note distinct landmarks, street signs, or vehicle details mentally.',
+    'Stay quiet if hiding — responders see a Stealth Warning before calling aloud.',
+    'Dial 15 directly if immediate voice contact becomes safe.',
+  ],
+};
+
+export const GUIDANCE_PLAYBOOKS = {
+  medical: {
+    title: 'Calm First-Aid Steps (Medical)',
+    subtitle: 'Stay calm. Help has been alerted with your live GPS coordinates.',
+    steps: [
+      'Sit or lie down in a safe, ventilated spot away from traffic.',
+      'Loosen tight clothing around the neck, chest, or waist.',
+      'If bleeding, press a clean cloth firmly on the wound without lifting.',
+      'Do NOT give food or water to someone who is drowsy or unconscious.',
+      'Keep your phone unlocked or nearby so responders can locate you quickly.',
+      'Share your blood group and allergy details (already attached from ICE Card).',
+    ],
+  },
+  security: SECURITY_PLAYBOOK,
+  street_crime: SECURITY_PLAYBOOK,
+  harassment: SECURITY_PLAYBOOK,
+  domestic: SECURITY_PLAYBOOK,
+  fire: {
+    title: 'Calm Evacuation Steps (Fire / Gas Leak)',
+    subtitle: 'Leave the building immediately. Do not stop for belongings.',
+    steps: [
+      'Alert others nearby and move toward the nearest clear exit.',
+      'Use stairs only — NEVER use elevators during a fire.',
+      'Stay low beneath smoke where the air is cooler and cleaner.',
+      'Cover your nose and mouth with a damp cloth if available.',
+      'Do NOT switch lights or appliances on/off if you smell gas.',
+      'Wait outside at a safe distance and guide Fire Brigade (16) to the gate.',
+    ],
+  },
+  road_accident: {
+    title: 'Calm Response Steps (Road Accident)',
+    subtitle: 'Protect yourself and injured persons from secondary traffic.',
+    steps: [
+      'Turn on hazard lights and move to the sidewalk if it is safe to do so.',
+      'Check if anyone is seriously injured — do NOT move neck/back injury victims.',
+      'Ask bystanders to slow approaching traffic from a safe distance.',
+      'Apply gentle direct pressure with clean cloth to stop visible bleeding.',
+      'Take a quick photo of the scene ONLY if safe — helps dispatch assess severity.',
+      'Keep your line open for Rescue 1122 / Edhi 115 arrival instructions.',
+    ],
+  },
+  vehicle_breakdown: {
+    title: 'Stay Safe During Breakdown',
+    subtitle: 'Keep doors locked until verified help or Safe Haven support arrives.',
+    steps: [
+      'Turn on hazard blinkers and stay inside with doors locked if in an isolated area.',
+      'Check the Hazards & Safe Havens map for the nearest 24/7 Police or Pharmacy.',
+      'Share your live tracking link / compact SMS with your ICE primary contact.',
+      'Only exit vehicle on the side away from moving traffic.',
+    ],
+  },
+  stranded_night: {
+    title: 'Night Safety Protocol',
+    subtitle: 'Your live GPS beacon is active on the Responder Command Center.',
+    steps: [
+      'Walk toward the nearest bright main road, hospital, or 24/7 petrol station.',
+      'Use "Escape Fake Call" to appear actively connected on the phone.',
+      'Avoid shortcuts through unlit lanes flagged in Yellow on the Hazard map.',
+    ],
+  },
+  flood_hazard: {
+    title: 'Flood & Electrical Hazard Steps',
+    subtitle: 'Avoid standing water near poles and transformers.',
+    steps: [
+      'Stay away from fallen power lines, metal poles, and submerged manholes.',
+      'Move to higher ground or a verified Blue Safe Haven.',
+      'Do not attempt to drive or walk across fast-moving water.',
+    ],
+  },
+  safewalk_timeout: {
+    title: 'Safe Walk Auto-SOS Triggered',
+    subtitle: 'Your countdown expired without check-in. Responders received your last GPS pin.',
+    steps: [
+      'If you are actually safe, tap the Green "I\'m Safe — Resolve" button immediately.',
+      'If you need help, move toward the nearest Blue Safe Haven shown on the map.',
+      'Use "Escape Fake Call" or Stealth Calculator if needed.',
+      'Check the compact SMS payload below if cellular data becomes weak.',
+    ],
+  },
+  custom: SECURITY_PLAYBOOK,
+};

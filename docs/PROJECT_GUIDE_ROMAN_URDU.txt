@@ -1,0 +1,84 @@
+========================================================================
+PUKAAR 24/7 · MEHFOOZ — PROJECT GUIDE (ROMAN URDU)
+========================================================================
+
+Assalam-o-Alaikum! Pukaar 24/7 (by Mehfooz) aik public safety aur emergency
+response platform hai jo Karachi aur poore Pakistan ke citizens ko mushkil
+waqt mein fori madad aur responders ko real-time triage faraham karta hai.
+
+------------------------------------------------------------------------
+1. CITIZEN (USER) PANEL (/citizen) KAISE KAAM KARTA HAI?
+------------------------------------------------------------------------
+Step 1: Register ya Sign In karein
+- http://localhost:5173/citizen kholein.
+- Naya account banayein (Full Name, Phone, Email, Password, Blood Group)
+  ya Demo Citizen (ayesha@pukaar247.pk / Citizen@123) se Sign In karein.
+- App khultay hi aapki Live GPS location khud-ba-khud lock ho jaati hai.
+
+Step 2: "Main Is Mushkil Mein Hoon" (Smart SOS Dropdown + Custom Input)
+- Home screen par aapko "Main Is Mushkil Mein Hoon" card milega.
+- Dropdown mein se apni emergency chunein (Medical, Street Crime,
+  Harassment, Fire/Gas Leak, Road Accident, Domestic, Vehicle Breakdown,
+  Stranded at Night, Flood, ya Other Custom).
+- Aap Roman Urdu ya English mein apni surat-e-haal likh kar 1-Tap Send
+  daba sakte hain — ya neeche diye gaye 4 baray SOS cards mein se kisi
+  par bhi foran tap kar sakte hain.
+- Upar Pakistan Quick Helplines (Police 15, Rescue 1122, Edhi 115,
+  Fire 16) bhi 1-tap call ke liye mojood hain.
+
+Step 3: Pukaar Live Shield & Calm Guidance
+- SOS bhejne ke baad aapko 5-step Live Shield status dikhta hai:
+  Alert Received -> Unit Dispatched -> En Route -> Arrived -> Safe.
+- Agar responder unit bheje toh Live ETA countdown aur moving beacon
+  screen par chalta rehta hai, aur sath mein step-by-step first-aid /
+  safety checklist (offline ready) milti hai.
+- Agar aas paas khatra ho toh "Escape Fake Call" (Dad Calling...) ya
+  "Stealth Calc" (chalta hua Calculator) on kar sakte hain jabke aapka
+  live GPS background mein responder ko milta rahega.
+
+Step 4: Safe Walk (Dead-Man's Switch)
+- Safe Walk Timer mein apni manzil aur waqt (e.g., 15s Demo ya 5-30 min)
+  set karein.
+- Agar waqt khatam hone se pehle aap Green "I'm Safe" button nahi dabate,
+  toh server khud-ba-khud aapki aakhri GPS pin ke sath Red SOS trigger
+  kar deta hai.
+
+Step 5: Offline Resilience & ICE Card
+- Agar internet band ho jaye (ya "Offline Sim" on ho), SOS local queue
+  mein save ho jata hai aur 160-character se kam compact SMS ban jata hai.
+- Net aate hi alert khud sync ho jata hai.
+- ICE Card mein Blood Group, Allergies, Emergency Contact aur Cloudinary
+  photo save rehte hain.
+
+Step 6: Karachi Hazards & Safe Havens Map
+- Blue pins: Verified Safe Havens (AKUH, JPMC, Civil Hospital, Police, Edhi).
+- Yellow circles: Community-reported hazards (aap photo ke sath naya
+  hazard report aur confirm kar sakte hain).
+
+------------------------------------------------------------------------
+2. ADMIN / RESPONDER COMMAND CENTER (/admin) KAISE KAAM KARTA HAI?
+------------------------------------------------------------------------
+Step 1: Protected Login
+- http://localhost:5173/admin kholein.
+- ADMIN_CREDENTIALS.txt mein di gayi email/password se Sign In karein
+  (admin@pukaar247.pk / PukaarAdmin@2026) ya Call Sign ke sath register
+  karein.
+
+Step 2: Live Audio Alarm & Pulsing Alert Banner
+- Jaise hi koi Citizen SOS bhejta hai, Admin screen par Red pulsing
+  banner aur synthesized siren alarm bajta hai.
+- "Acknowledge & Silence Alarm" ya "Siren Ready / Muted" buttons se
+  aap alarm control kar sakte hain.
+
+Step 3: Auto-Prioritized Triage & Live GPS Tracking
+- Triage Table critical alerts aur wait-time ke mutabiq khud sort hoti
+  hai. Stealth alerts par alag warning badge dikhta hai.
+- Citizen ka live moving GPS marker aur accuracy circle map par real-time
+  update hota hai.
+
+Step 4: Dispatch & Status Lifecycle
+- Kisi bhi incident par click karein -> ICE Card, blood group, photo, aur
+  notes dekhein -> Unit (AMB-12, PAT-04, FIRE-02, EDHI-07) + ETA assign
+  karein -> Dispatched -> En Route -> Arrived -> Resolved/Safe par
+  transition karein. Citizen ko foran live update mil jata hai!
+========================================================================
