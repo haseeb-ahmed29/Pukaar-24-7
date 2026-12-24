@@ -81,22 +81,24 @@ export async function escalateSafeWalkSession(sessionId, triggerNote = 'Safe Wal
   }
 }
 
+export async function checkExpiredSafeWalks() {
+  try {
+    const repo = getRepo();
+    const expired = await repo.listExpiredActiveSafeWalks(new Date());
+    for (const session of expired) {
+      await escalateSafeWalkSession(
+        String(session._id),
+        session.isDemoMode ? '15s Demo Safe Walk expired' : 'Safe Walk countdown expired'
+      );
+    }
+  } catch (err) {
+    console.error('[Watchdog] Tick error:', err.message);
+  }
+}
+
 export function startSafeWalkWatchdog() {
   if (watchdogInterval) return;
-  watchdogInterval = setInterval(async () => {
-    try {
-      const repo = getRepo();
-      const expired = await repo.listExpiredActiveSafeWalks(new Date());
-      for (const session of expired) {
-        await escalateSafeWalkSession(
-          String(session._id),
-          session.isDemoMode ? '15s Demo Safe Walk expired' : 'Safe Walk countdown expired'
-        );
-      }
-    } catch (err) {
-      console.error('[Watchdog] Tick error:', err.message);
-    }
-  }, 1000);
+  watchdogInterval = setInterval(checkExpiredSafeWalks, 1000);
   console.log('[Watchdog] Safe Walk dead-man switch monitor started (1s tick).');
 }
 

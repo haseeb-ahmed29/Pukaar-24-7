@@ -8,7 +8,7 @@ import {
   emitIncidentUpdated,
   emitToResponders,
 } from '../services/socketService.js';
-import { escalateSafeWalkSession } from '../services/safeWalkWatchdog.js';
+import { checkExpiredSafeWalks, escalateSafeWalkSession } from '../services/safeWalkWatchdog.js';
 import { sanitizeUser } from '../middleware/auth.js';
 
 function makeShortCode() {
@@ -223,10 +223,39 @@ export async function syncOfflineBatch(req, res, next) {
 
 export async function listIncidents(req, res, next) {
   try {
+    await checkExpiredSafeWalks();
     const { status, category, search, mine } = req.query;
     const userId = mine === 'true' && req.auth ? req.auth.sub : undefined;
     const incidents = await getRepo().listIncidents({ status, category, search, userId });
     res.json({ ok: true, incidents });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function updateIncidentLocation(req, res, next) {
+  try {
+    const { lat, lng, accuracy } = req.body || {};
+    const numLat = Number(lat);
+    const numLng = Number(lng);
+    if (Number.isNaN(numLat) || Number.isNaN(numLng)) {
+      return res.status(400).json({ ok: false, error: 'Valid lat and lng are required.' });
+    }
+    const repo = getRepo();
+    const existing = await repo.getIncidentById(req.params.id);
+    if (!existing) return res.status(404).json({ ok: false, error: 'Incident not found' });
+    if (existing.status === 'resolved' || existing.status === 'cancelled') {
+      return res.json({ ok: true, incident: existing });
+    }
+    const updated = await repo.updateIncident(req.params.id, {
+      location: { type: 'Point', coordinates: [numLng, numLat] },
+      accuracyMeters: accuracy != null ? Math.round(Number(accuracy)) : existing.accuracyMeters,
+      lastLocationAt: new Date(),
+    });
+    if (updated) {
+      emitToResponders('incident:location_updated', updated);
+    }
+    res.json({ ok: true, incident: updated });
   } catch (err) {
     next(err);
   }
@@ -410,6 +439,7 @@ export async function startSafeWalk(req, res, next) {
 
 export async function getActiveSafeWalks(req, res, next) {
   try {
+    await checkExpiredSafeWalks();
     const uid = req.auth?.sub || req.query.userId || undefined;
     const sessions = await getRepo().listActiveSafeWalks(uid);
     res.json({ ok: true, sessions, serverTime: new Date().toISOString() });
@@ -629,6 +659,7 @@ export async function listResponderUnits(_req, res, next) {
 
 export async function getResponderMetrics(_req, res, next) {
   try {
+    await checkExpiredSafeWalks();
     const metrics = await getRepo().getMetrics();
     res.json({ ok: true, metrics });
   } catch (err) {

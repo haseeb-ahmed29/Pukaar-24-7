@@ -34,8 +34,23 @@ export default function ActiveSosPage() {
   const [resolving, setResolving] = useState(false);
   const [etaRemainingSec, setEtaRemainingSec] = useState(null);
 
+  // Real-time socket + REST polling fallback (for Vercel serverless)
   useEffect(() => {
-    if (!socket || !activeIncident?._id) return;
+    if (!activeIncident?._id || String(activeIncident._id).startsWith('offline-')) return undefined;
+    const poll = setInterval(() => {
+      apiFetch(`/incidents/${activeIncident._id}`, { portal: 'citizen' })
+        .then((d) => {
+          if (d.incident && d.incident.status !== activeIncident.status) {
+            setActiveIncident(d.incident);
+            showToast(`Live Shield: ${d.incident.status.replace('_', ' ').toUpperCase()}`, 'primary');
+          } else if (d.incident && d.incident.etaTargetAt !== activeIncident.etaTargetAt) {
+            setActiveIncident(d.incident);
+          }
+        })
+        .catch(() => {});
+    }, 4000);
+
+    if (!socket) return () => clearInterval(poll);
     const onUpdated = (inc) => {
       if (inc._id === activeIncident._id || inc.shortCode === activeIncident.shortCode) {
         setActiveIncident(inc);
@@ -45,10 +60,11 @@ export default function ActiveSosPage() {
     socket.on('incident:updated', onUpdated);
     socket.on('incident:location_updated', onUpdated);
     return () => {
+      clearInterval(poll);
       socket.off('incident:updated', onUpdated);
       socket.off('incident:location_updated', onUpdated);
     };
-  }, [socket, activeIncident?._id, setActiveIncident, showToast]);
+  }, [socket, activeIncident?._id, activeIncident?.status, activeIncident?.etaTargetAt, setActiveIncident, showToast]);
 
   // Live Auto-ETA Countdown for Pukaar Live Shield
   useEffect(() => {

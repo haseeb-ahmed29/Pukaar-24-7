@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../services/api.js';
 import { useSocket } from '../context/SocketContext.jsx';
 import { useApp } from '../context/AppContext.jsx';
@@ -28,6 +28,7 @@ export default function ResponderDashboardPage() {
   const [muted, setMuted] = useState(false);
   const [alarmRinging, setAlarmRinging] = useState(false);
   const [liveAlert, setLiveAlert] = useState(null);
+  const knownIncidentIdsRef = useRef(null);
 
   const loadDashboard = useCallback(async () => {
     try {
@@ -42,7 +43,30 @@ export default function ResponderDashboardPage() {
         apiFetch('/hazards', { portal: 'admin' }),
         apiFetch('/safehavens', { portal: 'admin' }),
       ]);
-      setIncidents(iRes.incidents || []);
+      const nextIncidents = iRes.incidents || [];
+
+      // Trigger siren on newly arrived active SOS even during REST polling (Vercel serverless)
+      if (knownIncidentIdsRef.current !== null && statusFilter === 'all' && !search.trim()) {
+        const fresh = nextIncidents.find(
+          (inc) => inc.status === 'active' && !knownIncidentIdsRef.current.has(inc._id)
+        );
+        if (fresh) {
+          setLiveAlert(fresh);
+          if (!muted) {
+            startRepeatingAlarm();
+            setAlarmRinging(true);
+          }
+          showToast(
+            `NEW SOS: ${fresh.shortCode} (${fresh.emergencyTitle || fresh.category})`,
+            'danger'
+          );
+        }
+      }
+      if (statusFilter === 'all' && !search.trim()) {
+        knownIncidentIdsRef.current = new Set(nextIncidents.map((x) => x._id));
+      }
+
+      setIncidents(nextIncidents);
       setUnits(uRes.units || []);
       setMetrics(mRes.metrics || null);
       setHazards(hzRes.hazards || []);

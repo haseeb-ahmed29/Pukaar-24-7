@@ -2,8 +2,13 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import { useApp } from './AppContext.jsx';
 import { useGeo } from './GeoContext.jsx';
+import { apiFetch } from '../services/api.js';
 
 const SocketContext = createContext({ socket: null, connected: false });
+
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
 export function SocketProvider({ children }) {
   const { role, authUser, activeIncident } = useApp();
@@ -12,10 +17,13 @@ export function SocketProvider({ children }) {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
+    // Only open Socket.io on local Node server; serverless deployments use REST sync cleanly
+    if (!isLocalHost) return undefined;
+
     const socket = io('/', {
       transports: ['websocket', 'polling'],
-      reconnectionAttempts: Infinity,
-      reconnectionDelay: 1500,
+      reconnectionAttempts: 5,
+      reconnectionDelay: 2000,
     });
     socketRef.current = socket;
 
@@ -46,7 +54,7 @@ export function SocketProvider({ children }) {
     }
   }, [role, authUser, connected]);
 
-  // Continuously stream citizen's live GPS while an SOS is active
+  // Continuously stream citizen's live GPS while an SOS is active (Socket.io on local, REST fallback on Vercel)
   const isTrackingActive =
     role === 'citizen' &&
     activeIncident &&
@@ -54,14 +62,22 @@ export function SocketProvider({ children }) {
     ['active', 'dispatched', 'en_route', 'arrived'].includes(activeIncident.status);
 
   useEffect(() => {
-    if (!isTrackingActive || !socketRef.current || !connected) return;
+    if (!isTrackingActive) return undefined;
     const emitLoc = () => {
-      socketRef.current.emit('citizen:location_update', {
-        incidentId: activeIncident._id,
-        lat: coords.lat,
-        lng: coords.lng,
-        accuracy,
-      });
+      if (socketRef.current && connected) {
+        socketRef.current.emit('citizen:location_update', {
+          incidentId: activeIncident._id,
+          lat: coords.lat,
+          lng: coords.lng,
+          accuracy,
+        });
+      } else {
+        apiFetch(`/incidents/${activeIncident._id}/location`, {
+          method: 'PATCH',
+          portal: 'citizen',
+          body: JSON.stringify({ lat: coords.lat, lng: coords.lng, accuracy }),
+        }).catch(() => {});
+      }
     };
     emitLoc();
     const timer = setInterval(emitLoc, 5000);

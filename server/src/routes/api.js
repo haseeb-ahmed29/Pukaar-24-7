@@ -23,6 +23,7 @@ router.get('/incidents', requireAuth, ctrl.listIncidents);
 router.post('/incidents', optionalAuth, ctrl.createIncident);
 router.post('/incidents/sync-batch', optionalAuth, ctrl.syncOfflineBatch);
 router.get('/incidents/:id', optionalAuth, ctrl.getIncident);
+router.patch('/incidents/:id/location', optionalAuth, ctrl.updateIncidentLocation);
 router.patch('/incidents/:id/status', requireAuth, ctrl.updateIncidentStatus);
 router.patch(
   '/incidents/:id/assign',
