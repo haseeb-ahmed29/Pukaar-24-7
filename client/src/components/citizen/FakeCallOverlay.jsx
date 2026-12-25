@@ -21,7 +21,7 @@ export default function FakeCallOverlay() {
       <div className="fakecall-shell text-center">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <select
-            className="form-select form-select-sm w-auto border-0 bg-light small"
+            className="form-select form-select-sm w-auto border-0 pkr-surface-alt small"
             aria-label="Caller preset"
             value={callerName}
             onChange={(e) => setCallerName(e.target.value)}
@@ -54,7 +54,7 @@ export default function FakeCallOverlay() {
         </div>
 
         {answered && (
-          <div className="alert alert-light border small text-secondary py-2 mb-4">
+          <div className="pkr-surface-alt border rounded p-2 small text-body-secondary mb-4">
             &ldquo;Haan Abu, bas 2 minute mein gate par pahunch rahi hoon, aap wahin rukein.&rdquo;
           </div>
         )}

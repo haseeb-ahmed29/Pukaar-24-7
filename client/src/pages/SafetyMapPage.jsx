@@ -165,7 +165,7 @@ export default function SafetyMapPage() {
               f.id === 'hazards'
                 ? filter === f.id
                   ? 'btn-warning'
-                  : 'btn-outline-warning text-dark'
+                  : 'btn-outline-warning'
                 : filter === f.id
                 ? 'btn-primary'
                 : 'btn-outline-secondary'
@@ -202,7 +202,7 @@ export default function SafetyMapPage() {
 
         <div className="col-12 col-lg-4">
           <div className="card border shadow-sm">
-            <div className="card-header bg-white fw-bold py-2">
+            <div className="card-header fw-bold py-2">
               <i className="bi bi-hospital text-primary me-2" />
               Nearest Verified Safe Havens
             </div>

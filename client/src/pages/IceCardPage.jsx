@@ -284,9 +284,9 @@ export default function IceCardPage() {
         {/* Compact SMS & Offline Sync Queue */}
         <div className="col-12 col-lg-5 d-flex flex-column gap-3">
           <div className="card border shadow-sm">
-            <div className="card-header bg-white fw-bold py-2 d-flex justify-content-between align-items-center">
+            <div className="card-header fw-bold py-2 d-flex justify-content-between align-items-center">
               <span>Compact Offline SMS Generator</span>
-              <span className="badge bg-light text-dark border">{smsText.length}/160</span>
+              <span className="badge pkr-surface-alt border">{smsText.length}/160</span>
             </div>
             <div className="card-body">
               <label className="form-label small fw-semibold">Emergency Type</label>
@@ -303,7 +303,7 @@ export default function IceCardPage() {
               <textarea
                 readOnly
                 rows={3}
-                className="form-control font-monospace small bg-light mb-2"
+                className="form-control font-monospace small pkr-surface-alt mb-2"
                 value={smsText}
               />
               <div className="d-flex gap-2">
@@ -323,7 +323,7 @@ export default function IceCardPage() {
           </div>
 
           <div className="card border shadow-sm">
-            <div className="card-header bg-white fw-bold py-2 d-flex justify-content-between align-items-center">
+            <div className="card-header fw-bold py-2 d-flex justify-content-between align-items-center">
               <span>Offline Sync Queue</span>
               <span className={`badge ${pendingCount > 0 ? 'bg-warning text-dark' : 'bg-success'}`}>
                 {pendingCount} Pending
@@ -331,7 +331,7 @@ export default function IceCardPage() {
             </div>
             <div className="card-body">
               {pendingCount === 0 ? (
-                <div className="small text-secondary text-center py-3">
+                <div className="small text-body-secondary text-center py-3">
                   <i className="bi bi-cloud-check text-success fs-3 d-block mb-1" />
                   All alerts synced. Toggle &ldquo;Offline Sim&rdquo; in the top bar to test queuing!
                 </div>
@@ -341,13 +341,13 @@ export default function IceCardPage() {
                     {queue.incidents.map((inc) => (
                       <li key={inc.clientRequestId} className="list-group-item px-0 d-flex justify-content-between">
                         <span className="fw-semibold text-danger">SOS · {inc.category}</span>
-                        <span className="text-muted">Queued</span>
+                        <span className="text-body-secondary">Queued</span>
                       </li>
                     ))}
                     {queue.hazards.map((hz) => (
                       <li key={hz.clientRequestId} className="list-group-item px-0 d-flex justify-content-between">
-                        <span className="fw-semibold text-dark">Hazard · {hz.title}</span>
-                        <span className="text-muted">Queued</span>
+                        <span className="fw-semibold">Hazard · {hz.title}</span>
+                        <span className="text-body-secondary">Queued</span>
                       </li>
                     ))}
                   </ul>

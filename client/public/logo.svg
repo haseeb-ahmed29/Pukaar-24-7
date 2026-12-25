@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="pkrLogoBg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="55%" stop-color="#dc3545"/>
+      <stop offset="100%" stop-color="#0d6efd"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8L20 27V61C20 89.2 38.8 113.6 64 120C89.2 113.6 108 89.2 108 61V27L64 8Z" fill="url(#pkrLogoBg)"/>
+  <path d="M64 16L28 31.5V60.5C28 84.2 43.2 104.7 64 111C84.8 104.7 100 84.2 100 60.5V31.5L64 16Z" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/>
+  <path d="M34 64H48L55 44L65 84L73 54L79 64H94" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="92" cy="34" r="7" fill="#ffc107" stroke="#ffffff" stroke-width="2.5"/>
+</svg>

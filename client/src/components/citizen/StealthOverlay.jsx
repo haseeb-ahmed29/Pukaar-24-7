@@ -119,7 +119,7 @@ export default function StealthOverlay() {
         </div>
 
         {showExitConfirm && (
-          <div className="alert alert-light border mt-3 mb-0 p-2 text-center">
+          <div className="pkr-surface-alt border rounded mt-3 mb-0 p-2 text-center">
             <div className="small fw-semibold mb-2">Return to Pukaar 24/7?</div>
             <div className="d-flex gap-2 justify-content-center">
               <button

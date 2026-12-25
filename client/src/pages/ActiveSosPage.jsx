@@ -268,7 +268,7 @@ export default function ActiveSosPage() {
 
         <div className="col-12 col-lg-5 d-flex flex-column gap-3">
           <div className="card border shadow-sm">
-            <div className="card-header bg-white fw-semibold py-2 d-flex justify-content-between align-items-center">
+            <div className="card-header fw-semibold py-2 d-flex justify-content-between align-items-center">
               <span>
                 <i className="bi bi-broadcast text-danger me-2" />
                 Live Moving Beacon
@@ -321,12 +321,12 @@ export default function ActiveSosPage() {
             <div className="card-body">
               <div className="d-flex justify-content-between align-items-center mb-1">
                 <h3 className="h6 fw-bold mb-0">Offline SMS Payload</h3>
-                <span className="badge bg-light text-dark border">{smsText.length}/160 chars</span>
+                <span className="badge pkr-surface-alt border">{smsText.length}/160 chars</span>
               </div>
               <textarea
                 readOnly
                 rows={2}
-                className="form-control form-control-sm bg-light font-monospace mb-2"
+                className="form-control form-control-sm pkr-surface-alt font-monospace mb-2"
                 value={smsText}
               />
               <div className="d-flex gap-2">

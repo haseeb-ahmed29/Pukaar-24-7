@@ -62,7 +62,7 @@ export default function TriageTable({ incidents, selectedId, onSelect }) {
                   {inc.address || 'Karachi'}
                 </td>
                 <td>
-                  <span className="badge bg-light text-dark border text-uppercase">
+                  <span className="badge pkr-surface-alt border text-uppercase">
                     {(inc.source || 'one_tap').replace('_', ' ')}
                   </span>
                 </td>

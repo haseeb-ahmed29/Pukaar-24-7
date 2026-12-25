@@ -223,11 +223,11 @@ export default function SafeWalkPage() {
                     <button
                       key={opt.seconds}
                       type="button"
-                      className={`btn px-3 py-2 fw-semibold ${
+                      className={`btn px-3 py-2 fw-semibold btn-3d ${
                         opt.demo
                           ? active
                             ? 'btn-warning'
-                            : 'btn-outline-warning text-dark'
+                            : 'btn-outline-warning'
                           : active
                           ? 'btn-primary'
                           : 'btn-outline-primary'
@@ -319,7 +319,7 @@ export default function SafeWalkPage() {
 
           <div className="col-12 col-lg-5">
             <div className="card border shadow-sm h-100">
-              <div className="card-header bg-white fw-semibold py-2">
+              <div className="card-header fw-semibold py-2">
                 <i className="bi bi-geo-alt-fill text-success me-2" />
                 Live GPS Trail
               </div>

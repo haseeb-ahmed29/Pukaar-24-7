@@ -64,7 +64,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
             />
           ) : (
             <div
-              className="rounded-circle bg-light border d-flex align-items-center justify-content-center text-secondary fw-bold"
+              className="rounded-circle pkr-surface-alt border d-flex align-items-center justify-content-center text-body-secondary fw-bold"
               style={{ width: 54, height: 54 }}
             >
               {(incident.reporterName || 'C').slice(0, 1).toUpperCase()}
@@ -142,7 +142,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
         )}
 
         {incident.status !== 'resolved' && incident.status !== 'cancelled' && (
-          <div className="border rounded p-2 mb-3 bg-white">
+          <div className="border rounded p-2 mb-3 pkr-surface-alt">
             <div className="small fw-bold mb-2">Assign Responder Unit</div>
             <div className="row g-2">
               <div className="col-8">

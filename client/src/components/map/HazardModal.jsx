@@ -145,7 +145,7 @@ export default function HazardModal({ show, onClose, coords, address, onCreated 
                   />
                 </div>
               </div>
-              <div className="small text-secondary bg-light border rounded p-2">
+              <div className="small text-body-secondary pkr-surface-alt border rounded p-2">
                 <i className="bi bi-geo-alt me-1" />
                 Pin: <strong>{address || 'Karachi'}</strong> ({coords.lat.toFixed(4)}, {coords.lng.toFixed(4)})
               </div>

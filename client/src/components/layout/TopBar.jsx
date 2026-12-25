@@ -1,6 +1,7 @@
 import { useApp } from '../../context/AppContext.jsx';
 import { useOffline } from '../../context/OfflineContext.jsx';
 import { useSocket } from '../../context/SocketContext.jsx';
+import BrandLogo from './BrandLogo.jsx';
 
 export default function TopBar() {
   const {
@@ -44,12 +45,7 @@ export default function TopBar() {
           <i className="bi bi-layout-sidebar" />
         </button>
         <div className="d-flex align-items-center gap-2">
-          <span
-            className="rounded-3 d-inline-flex align-items-center justify-content-center bg-danger text-white shadow-sm"
-            style={{ width: 36, height: 36 }}
-          >
-            <i className="bi bi-shield-fill-exclamation" />
-          </span>
+          <BrandLogo size={36} />
           <div className="lh-1">
             <div className="fw-bold" style={{ fontSize: '1.02rem' }}>
               Pukaar 24/7

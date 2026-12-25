@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { apiFetch } from '../services/api.js';
 import { useApp } from '../context/AppContext.jsx';
 import { unlockAudioContext } from '../services/soundAlert.js';
+import BrandLogo from '../components/layout/BrandLogo.jsx';
 
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'Unknown'];
 
@@ -112,13 +113,8 @@ export default function AuthPortalPage() {
       <div className="container" style={{ maxWidth: 470 }}>
         {/* Portal Selector Header */}
         <div className="text-center mb-3">
-          <div
-            className={`rounded-4 d-inline-flex align-items-center justify-content-center text-white mb-2 shadow ${
-              isAdmin ? 'bg-danger' : 'bg-primary'
-            }`}
-            style={{ width: 58, height: 58 }}
-          >
-            <i className={`bi ${isAdmin ? 'bi-headset' : 'bi-shield-check'} fs-2`} />
+          <div className="d-inline-flex align-items-center justify-content-center mb-2">
+            <BrandLogo size={62} />
           </div>
           <h1 className="h3 fw-bold mb-0">Pukaar 24/7</h1>
           <div className="small text-body-secondary">
