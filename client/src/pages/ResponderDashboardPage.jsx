@@ -219,20 +219,20 @@ export default function ResponderDashboardPage() {
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <div>
           <h1 className="h4 fw-bold mb-0">Responder Command Center</h1>
-          <small className="text-secondary">
+          <small className="text-body-secondary">
             Real-time auto-prioritized dispatch triage · Live GPS beacon tracking
           </small>
         </div>
         <div className="d-flex gap-2 flex-wrap">
           {alarmRinging && (
-            <button type="button" className="btn btn-sm btn-warning fw-bold" onClick={silenceAlarm}>
+            <button type="button" className="btn btn-sm btn-warning btn-3d fw-bold" onClick={silenceAlarm}>
               <i className="bi bi-bell-slash-fill me-1" />
               Silence Alarm
             </button>
           )}
           <button
             type="button"
-            className={`btn btn-sm ${muted ? 'btn-outline-secondary' : 'btn-outline-danger'}`}
+            className={`btn btn-sm btn-3d ${muted ? 'btn-outline-secondary' : 'btn-outline-danger'}`}
             onClick={handleToggleSound}
             title="Enable or mute Web Audio emergency siren"
           >
@@ -241,7 +241,7 @@ export default function ResponderDashboardPage() {
           </button>
           <button
             type="button"
-            className={`btn btn-sm ${showMap ? 'btn-primary' : 'btn-outline-primary'}`}
+            className={`btn btn-sm btn-3d ${showMap ? 'btn-primary' : 'btn-outline-primary'}`}
             onClick={() => setShowMap((v) => !v)}
           >
             <i className="bi bi-map-fill me-1" />
@@ -288,12 +288,12 @@ export default function ResponderDashboardPage() {
 
           {showMap && (
             <div className="card border shadow-sm mt-3">
-              <div className="card-header bg-white fw-semibold py-2 d-flex justify-content-between">
+              <div className="card-header fw-semibold py-2 d-flex justify-content-between">
                 <span>
                   <i className="bi bi-radar text-danger me-2" />
                   Live Dispatch Map (Pulsing Red SOS · Blue Safe Havens · Yellow Hazards)
                 </span>
-                <span className="badge bg-light text-dark border">
+                <span className="badge pkr-surface-alt border">
                   {incidents.filter((i) => i.status === 'active').length} Open SOS
                 </span>
               </div>

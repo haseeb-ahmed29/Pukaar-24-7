@@ -352,7 +352,7 @@ export default function ActiveSosPage() {
           {activeIncident.status !== 'resolved' && (
             <button
               type="button"
-              className="btn btn-success btn-lg w-100 fw-bold py-3 shadow-sm"
+              className="btn btn-success btn-lg btn-3d w-100 fw-bold py-3 shadow-sm"
               onClick={handleResolveSafe}
               disabled={resolving}
             >

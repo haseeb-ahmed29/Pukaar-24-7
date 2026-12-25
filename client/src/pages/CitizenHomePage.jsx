@@ -131,7 +131,7 @@ export default function CitizenHomePage() {
                 ? `Live GPS Locked${accuracy ? ` (±${accuracy}m)` : ''}`
                 : 'Karachi Fallback Pin'}
             </span>
-            <span className="small fw-semibold text-dark">{address}</span>
+            <span className="small fw-semibold">{address}</span>
           </div>
           <div className="d-flex align-items-center gap-2">
             <select
@@ -214,7 +214,7 @@ export default function CitizenHomePage() {
             <div className="col-12 col-md-3">
               <button
                 type="submit"
-                className="btn btn-danger btn-lg w-100 fw-bold pkr-radar-btn"
+                className="btn btn-danger btn-lg w-100 fw-bold btn-3d pkr-radar-btn"
                 disabled={Boolean(triggeringCategory)}
               >
                 {triggeringCategory === selectedCategory ? (
@@ -250,8 +250,8 @@ export default function CitizenHomePage() {
 
       {/* Instant 4 Panic Cards */}
       <div className="mb-2">
-        <h2 className="h5 fw-bold mb-1 text-dark">Or Tap a Direct 1-Tap SOS Card</h2>
-        <p className="text-secondary small mb-0">
+        <h2 className="h5 fw-bold mb-1">Or Tap a Direct 1-Tap SOS Card</h2>
+        <p className="text-body-secondary small mb-0">
           Zero-typing instant dispatch for critical emergencies.
         </p>
       </div>
@@ -266,7 +266,7 @@ export default function CitizenHomePage() {
         <div className="col-6 col-md-3">
           <button
             type="button"
-            className="btn btn-primary w-100 py-2 fw-semibold"
+            className="btn btn-primary btn-3d w-100 py-2 fw-semibold"
             onClick={() => setPage('safewalk')}
           >
             <i className="bi bi-clock-history me-1" />
@@ -276,7 +276,7 @@ export default function CitizenHomePage() {
         <div className="col-6 col-md-3">
           <button
             type="button"
-            className="btn btn-warning w-100 py-2 fw-semibold"
+            className="btn btn-warning btn-3d w-100 py-2 fw-semibold"
             onClick={() => setPage('map')}
           >
             <i className="bi bi-exclamation-triangle-fill me-1" />
@@ -286,7 +286,7 @@ export default function CitizenHomePage() {
         <div className="col-6 col-md-3">
           <button
             type="button"
-            className="btn btn-outline-primary w-100 py-2 fw-semibold"
+            className="btn btn-outline-primary btn-3d w-100 py-2 fw-semibold"
             onClick={() => setPage('map')}
           >
             <i className="bi bi-hospital-fill me-1" />
@@ -296,7 +296,7 @@ export default function CitizenHomePage() {
         <div className="col-6 col-md-3">
           <button
             type="button"
-            className="btn btn-outline-success w-100 py-2 fw-semibold"
+            className="btn btn-outline-success btn-3d w-100 py-2 fw-semibold"
             onClick={() => setPage('ice')}
           >
             <i className="bi bi-person-vcard-fill me-1" />

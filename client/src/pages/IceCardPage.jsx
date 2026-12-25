@@ -273,7 +273,7 @@ export default function IceCardPage() {
                 </div>
               </div>
 
-              <button type="submit" className="btn btn-primary fw-semibold" disabled={saving}>
+              <button type="submit" className="btn btn-primary btn-3d fw-semibold" disabled={saving}>
                 <i className="bi bi-save2 me-1" />
                 {saving ? 'Saving…' : 'Save ICE Medical Card'}
               </button>

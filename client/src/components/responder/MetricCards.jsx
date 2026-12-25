@@ -30,7 +30,7 @@ export default function MetricCards({ metrics }) {
       value: `${m.activeSafeWalks ?? 0} / ${m.activeHazards ?? 0}`,
       sub: 'Live timers · active yellows',
       border: 'border-warning',
-      text: 'text-dark',
+      text: 'text-warning',
       icon: 'bi-shield-shaded',
     },
   ];
@@ -39,14 +39,14 @@ export default function MetricCards({ metrics }) {
     <div className="row g-3 mb-3">
       {cards.map((c) => (
         <div key={c.label} className="col-6 col-xl-3">
-          <div className={`card h-100 bg-white border-0 border-top border-4 ${c.border} shadow-sm`}>
+          <div className={`card h-100 border-0 border-top border-4 ${c.border}`}>
             <div className="card-body py-3">
               <div className="d-flex justify-content-between align-items-start">
-                <div className="small fw-semibold text-secondary">{c.label}</div>
+                <div className="small fw-semibold text-body-secondary">{c.label}</div>
                 <i className={`bi ${c.icon} fs-5 ${c.text}`} />
               </div>
               <div className={`display-6 fw-bold mt-1 mb-0 ${c.text}`}>{c.value}</div>
-              <div className="small text-secondary">{c.sub}</div>
+              <div className="small text-body-secondary">{c.sub}</div>
             </div>
           </div>
         </div>

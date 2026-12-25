@@ -67,11 +67,11 @@ export default function StealthOverlay() {
           )}
         </div>
 
-        <div className="border rounded-3 bg-light p-3 mb-3 text-end">
-          <div className="small text-secondary" style={{ minHeight: 18 }}>
+        <div className="border rounded-3 pkr-surface-alt p-3 mb-3 text-end">
+          <div className="small text-body-secondary" style={{ minHeight: 18 }}>
             {expression}
           </div>
-          <div className="fs-2 fw-bold text-dark text-truncate">{display}</div>
+          <div className="fs-2 fw-bold text-truncate">{display}</div>
         </div>
 
         <div className="row g-2">
@@ -82,12 +82,12 @@ export default function StealthOverlay() {
               <div key={k} className="col-3">
                 <button
                   type="button"
-                  className={`btn w-100 calc-btn ${
+                  className={`btn w-100 calc-btn btn-3d ${
                     isClear
                       ? 'btn-outline-secondary'
                       : isOp
                       ? 'btn-outline-primary'
-                      : 'btn-light border'
+                      : 'pkr-surface-alt border'
                   }`}
                   onClick={() => handlePress(k)}
                 >
@@ -99,7 +99,7 @@ export default function StealthOverlay() {
           <div className="col-12 mt-2">
             <button
               type="button"
-              className="btn btn-primary w-100 calc-btn"
+              className="btn btn-primary w-100 calc-btn btn-3d"
               onClick={evaluate}
               onMouseDown={startHold}
               onMouseUp={endHold}

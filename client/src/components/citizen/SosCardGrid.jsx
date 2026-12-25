@@ -28,8 +28,8 @@ export default function SosCardGrid({ onTrigger, triggeringCategory, disabled })
                 </span>
               </div>
               <div className="mt-3">
-                <div className="fs-5 fw-bold text-dark">{meta.label}</div>
-                <div className="small text-secondary mt-1">{meta.description}</div>
+                <div className="fs-5 fw-bold">{meta.label}</div>
+                <div className="small text-body-secondary mt-1">{meta.description}</div>
               </div>
             </button>
           </div>

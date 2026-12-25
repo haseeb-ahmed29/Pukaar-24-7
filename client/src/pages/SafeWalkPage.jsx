@@ -250,7 +250,7 @@ export default function SafeWalkPage() {
 
             <button
               type="button"
-              className="btn btn-primary btn-lg w-100 fw-bold py-3"
+              className="btn btn-primary btn-lg btn-3d w-100 fw-bold py-3"
               onClick={handleStart}
               disabled={busy}
             >
@@ -271,7 +271,7 @@ export default function SafeWalkPage() {
 
                 <div
                   className={`display-1 fw-bold my-3 font-monospace ${
-                    remaining <= 10 ? 'text-danger' : 'text-dark'
+                    remaining <= 10 ? 'text-danger' : ''
                   }`}
                 >
                   {formatTimer(remaining)}
@@ -287,7 +287,7 @@ export default function SafeWalkPage() {
 
                 <button
                   type="button"
-                  className="btn btn-success btn-lg w-100 fw-bold py-3 mb-3 shadow-sm"
+                  className="btn btn-success btn-lg btn-3d w-100 fw-bold py-3 mb-3 shadow-sm"
                   onClick={handleCheckInSafe}
                   disabled={busy}
                 >
@@ -298,7 +298,7 @@ export default function SafeWalkPage() {
                 <div className="d-flex gap-2 justify-content-center">
                   <button
                     type="button"
-                    className="btn btn-outline-secondary"
+                    className="btn btn-outline-secondary btn-3d"
                     onClick={handleCancel}
                     disabled={busy}
                   >
@@ -306,7 +306,7 @@ export default function SafeWalkPage() {
                   </button>
                   <button
                     type="button"
-                    className="btn btn-danger"
+                    className="btn btn-danger btn-3d"
                     onClick={handleEscalateNow}
                     disabled={busy}
                   >

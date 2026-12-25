@@ -36,6 +36,16 @@ export function AppProvider({ children }) {
   const [activeIncident, setActiveIncidentState] = useState(null);
   const [toasts, setToasts] = useState([]);
   const [health, setHealth] = useState(null);
+  const [theme, setTheme] = useState(() => localStorage.getItem('pukaar247_theme') || 'light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    localStorage.setItem('pukaar247_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
 
   const role = portal === 'admin' ? 'responder' : 'citizen';
 
@@ -172,6 +182,8 @@ export function AppProvider({ children }) {
         toasts,
         showToast,
         health,
+        theme,
+        toggleTheme,
       }}
     >
       {children}

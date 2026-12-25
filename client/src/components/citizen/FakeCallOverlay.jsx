@@ -42,7 +42,7 @@ export default function FakeCallOverlay() {
           <i className="bi bi-person-fill display-4" />
         </div>
 
-        <h2 className="h3 fw-bold text-dark mb-1">{callerName}</h2>
+        <h2 className="h3 fw-bold mb-1">{callerName}</h2>
         <div className="text-secondary mb-4">
           {answered ? (
             <span className="text-success fw-semibold">

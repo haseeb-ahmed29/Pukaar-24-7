@@ -10,15 +10,15 @@ export default function GuidancePanel({ category = 'medical' }) {
   };
 
   return (
-    <div className="card border shadow-sm h-100">
-      <div className="card-header bg-white border-bottom py-3">
+    <div className="card border h-100">
+      <div className="card-header border-bottom py-3">
         <div className="d-flex align-items-center justify-content-between">
           <div>
-            <h2 className="h5 mb-0 fw-bold text-dark">
+            <h2 className="h5 mb-0 fw-bold">
               <i className="bi bi-check2-square text-primary me-2" />
               {playbook.title}
             </h2>
-            <small className="text-secondary">{playbook.subtitle}</small>
+            <small className="text-body-secondary">{playbook.subtitle}</small>
           </div>
           <span className="badge bg-success-subtle text-success border border-success-subtle">
             Works Offline

@@ -6,10 +6,11 @@ import { unlockAudioContext } from '../services/soundAlert.js';
 const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'Unknown'];
 
 export default function AuthPortalPage() {
-  const { portal, navigatePortal, setSession, showToast } = useApp();
+  const { portal, navigatePortal, setSession, showToast, theme, toggleTheme } = useApp();
   const isAdmin = portal === 'admin';
 
   const [mode, setMode] = useState('login'); // 'login' | 'register'
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
     fullName: '',
     phone: '',
@@ -93,51 +94,73 @@ export default function AuthPortalPage() {
   };
 
   return (
-    <div className="min-vh-100 bg-light d-flex flex-column justify-content-center py-4 px-3">
-      <div className="container" style={{ maxWidth: 460 }}>
+    <div className="min-vh-100 d-flex flex-column justify-content-center py-4 px-3 position-relative">
+      {/* Top-Right Theme Switcher */}
+      <div className="position-absolute top-0 end-0 p-3">
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-secondary btn-3d px-3"
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+          aria-label="Toggle Light or Dark mode"
+        >
+          <i className={`bi ${theme === 'light' ? 'bi-moon-stars-fill' : 'bi-sun-fill text-warning'} me-1`} />
+          {theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+        </button>
+      </div>
+
+      <div className="container" style={{ maxWidth: 470 }}>
         {/* Portal Selector Header */}
         <div className="text-center mb-3">
           <div
-            className={`rounded-3 d-inline-flex align-items-center justify-content-center text-white mb-2 ${
+            className={`rounded-4 d-inline-flex align-items-center justify-content-center text-white mb-2 shadow ${
               isAdmin ? 'bg-danger' : 'bg-primary'
             }`}
-            style={{ width: 52, height: 52 }}
+            style={{ width: 58, height: 58 }}
           >
-            <i className={`bi ${isAdmin ? 'bi-headset' : 'bi-shield-check'} fs-3`} />
+            <i className={`bi ${isAdmin ? 'bi-headset' : 'bi-shield-check'} fs-2`} />
           </div>
-          <h1 className="h3 fw-bold mb-0 text-dark">Pukaar 24/7</h1>
-          <div className="small text-secondary">
+          <h1 className="h3 fw-bold mb-0">Pukaar 24/7</h1>
+          <div className="small text-body-secondary">
             by Mehfooz · {isAdmin ? 'Admin & Responder Command Portal' : 'Citizen Safety Portal'}
           </div>
         </div>
 
-        {/* Distinct Panel Switcher */}
-        <div className="btn-group w-100 mb-3 shadow-sm" role="group">
-          <button
-            type="button"
-            className={`btn fw-semibold ${!isAdmin ? 'btn-primary' : 'btn-white border bg-white text-dark'}`}
-            onClick={() => navigatePortal('citizen')}
-          >
-            <i className="bi bi-person-fill me-1" />
-            Citizen Portal (/citizen)
-          </button>
-          <button
-            type="button"
-            className={`btn fw-semibold ${isAdmin ? 'btn-danger' : 'btn-white border bg-white text-dark'}`}
-            onClick={() => navigatePortal('admin')}
-          >
-            <i className="bi bi-headset me-1" />
-            Responder / Admin (/admin)
-          </button>
+        {/* Distinct Panel Switcher (3D Buttons) */}
+        <div className="row g-2 mb-3">
+          <div className="col-6">
+            <button
+              type="button"
+              className={`btn w-100 btn-3d py-2 ${
+                !isAdmin ? 'btn-primary' : 'btn-outline-secondary'
+              }`}
+              onClick={() => navigatePortal('citizen')}
+            >
+              <i className="bi bi-person-fill me-1" />
+              Citizen (/citizen)
+            </button>
+          </div>
+          <div className="col-6">
+            <button
+              type="button"
+              className={`btn w-100 btn-3d py-2 ${
+                isAdmin ? 'btn-danger' : 'btn-outline-secondary'
+              }`}
+              onClick={() => navigatePortal('admin')}
+            >
+              <i className="bi bi-headset me-1" />
+              Admin (/admin)
+            </button>
+          </div>
         </div>
 
-        <div className="card border shadow-sm pkr-animate-in">
-          <div className="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+        <div className="card border pkr-animate-in">
+          <div className="card-header border-bottom py-3 d-flex justify-content-between align-items-center">
             <ul className="nav nav-pills card-header-pills gap-2">
               <li className="nav-item">
                 <button
                   type="button"
-                  className={`nav-link py-1 px-3 ${mode === 'login' ? 'active' : ''}`}
+                  className={`nav-link py-1 px-3 fw-semibold ${mode === 'login' ? 'active' : ''}`}
                   onClick={() => {
                     setMode('login');
                     setError('');
@@ -149,7 +172,7 @@ export default function AuthPortalPage() {
               <li className="nav-item">
                 <button
                   type="button"
-                  className={`nav-link py-1 px-3 ${mode === 'register' ? 'active' : ''}`}
+                  className={`nav-link py-1 px-3 fw-semibold ${mode === 'register' ? 'active' : ''}`}
                   onClick={() => {
                     setMode('register');
                     setError('');
@@ -161,10 +184,11 @@ export default function AuthPortalPage() {
             </ul>
             <button
               type="button"
-              className="btn btn-sm btn-outline-secondary"
+              className="btn btn-sm btn-outline-secondary btn-3d"
               onClick={fillDemoCredentials}
               title="Auto-fill seeded demo credentials"
             >
+              <i className="bi bi-magic me-1" />
               Demo Fill
             </button>
           </div>
@@ -172,6 +196,7 @@ export default function AuthPortalPage() {
           <form onSubmit={handleSubmit} className="card-body p-4">
             {error && (
               <div className="alert alert-danger py-2 small" role="alert">
+                <i className="bi bi-exclamation-circle-fill me-1" />
                 {error}
               </div>
             )}
@@ -247,20 +272,31 @@ export default function AuthPortalPage() {
 
             <div className="mb-4">
               <label className="form-label small fw-semibold">Password *</label>
-              <input
-                type="password"
-                className="form-control"
-                required
-                minLength={6}
-                placeholder="Minimum 6 characters"
-                value={form.password}
-                onChange={(e) => setForm({ ...form, password: e.target.value })}
-              />
+              <div className="input-group">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  className="form-control"
+                  required
+                  minLength={6}
+                  placeholder="Minimum 6 characters"
+                  value={form.password}
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  <i className={`bi ${showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'}`} />
+                </button>
+              </div>
             </div>
 
             <button
               type="submit"
-              className={`btn w-100 py-2 fw-bold ${isAdmin ? 'btn-danger' : 'btn-primary'}`}
+              className={`btn w-100 py-2 fw-bold btn-3d ${isAdmin ? 'btn-danger' : 'btn-primary'}`}
               disabled={busy}
             >
               {busy ? (
@@ -283,7 +319,7 @@ export default function AuthPortalPage() {
           </form>
         </div>
 
-        <div className="text-center small text-secondary mt-3">
+        <div className="text-center small text-body-secondary mt-3">
           {isAdmin ? (
             <span>
               Default Admin: <code>admin@pukaar247.pk</code> / <code>PukaarAdmin@2026</code>

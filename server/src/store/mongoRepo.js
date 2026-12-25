@@ -26,10 +26,11 @@ export async function seedMongoIfEmpty() {
     if (!existing) {
       await UserProfile.create(u);
       console.log(`[Seed] Created seeded ${u.role} account (${u.email}).`);
-    } else if (!existing.passwordHash || !existing.email) {
+    } else if (!existing.passwordHash || !existing.email || existing.fullName === 'Command OfficerTariq') {
       await UserProfile.findByIdAndUpdate(existing._id, {
         $set: {
           email: u.email,
+          fullName: u.fullName,
           passwordHash: u.passwordHash,
           role: u.role,
           callSign: u.callSign,

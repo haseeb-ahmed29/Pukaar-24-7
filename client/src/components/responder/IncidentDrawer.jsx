@@ -39,7 +39,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
 
   return (
     <div className="card border border-2 border-primary shadow-sm h-100">
-      <div className="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+      <div className="card-header border-bottom d-flex justify-content-between align-items-center py-3">
         <div>
           <span className="badge bg-danger me-2">{incident.shortCode}</span>
           <StatusBadge status={incident.status} />
@@ -85,8 +85,8 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
           </div>
         </div>
 
-        <div className="bg-light border rounded p-2 mb-3 small">
-          <div className="fw-semibold text-dark mb-1">Medical / ICE Snapshot</div>
+        <div className="pkr-surface-alt border rounded p-2 mb-3 small">
+          <div className="fw-semibold mb-1">Medical / ICE Snapshot</div>
           <div className="d-flex flex-wrap gap-2">
             <span className="badge bg-danger">Blood: {incident.bloodGroup || 'Unknown'}</span>
             {incident.allergies?.length > 0 && (
@@ -172,7 +172,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
             </div>
             <button
               type="button"
-              className="btn btn-primary btn-sm w-100 mt-2"
+              className="btn btn-primary btn-sm btn-3d w-100 mt-2"
               onClick={handleAssign}
               disabled={busy || !selectedUnit}
             >
@@ -187,7 +187,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
           {incident.status === 'active' && (
             <button
               type="button"
-              className="btn btn-primary btn-sm"
+              className="btn btn-primary btn-sm btn-3d"
               disabled={busy}
               onClick={() => handleStatus('dispatched', 'Marked dispatched by command')}
             >
@@ -197,7 +197,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
           {(incident.status === 'active' || incident.status === 'dispatched') && (
             <button
               type="button"
-              className="btn btn-outline-primary btn-sm"
+              className="btn btn-outline-primary btn-sm btn-3d"
               disabled={busy}
               onClick={() => handleStatus('en_route', 'Unit en route to scene')}
             >
@@ -207,7 +207,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
           {incident.status === 'en_route' && (
             <button
               type="button"
-              className="btn btn-info btn-sm fw-semibold"
+              className="btn btn-info btn-sm btn-3d fw-semibold"
               disabled={busy}
               onClick={() => handleStatus('arrived', 'Unit arrived at citizen GPS location')}
             >
@@ -217,7 +217,7 @@ export default function IncidentDrawer({ incident, units, onClose, onAssign, onT
           {incident.status !== 'resolved' && incident.status !== 'cancelled' && (
             <button
               type="button"
-              className="btn btn-success btn-sm"
+              className="btn btn-success btn-sm btn-3d"
               disabled={busy}
               onClick={() => handleStatus('resolved', 'Verified safe & resolved by dispatch')}
             >

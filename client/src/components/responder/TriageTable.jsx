@@ -11,7 +11,7 @@ function formatWait(createdAt) {
 export default function TriageTable({ incidents, selectedId, onSelect }) {
   if (!incidents.length) {
     return (
-      <div className="text-center py-5 text-secondary bg-white border rounded-3">
+      <div className="text-center py-5 text-body-secondary pkr-surface border rounded-3">
         <i className="bi bi-check-circle fs-2 text-success d-block mb-2" />
         No incidents match your current filter.
       </div>
@@ -19,9 +19,9 @@ export default function TriageTable({ incidents, selectedId, onSelect }) {
   }
 
   return (
-    <div className="table-responsive bg-white border rounded-3 shadow-sm">
+    <div className="table-responsive pkr-surface border rounded-3 shadow-sm">
       <table className="table table-hover align-middle mb-0">
-        <thead className="table-light">
+        <thead>
           <tr>
             <th>Code</th>
             <th>Category</th>

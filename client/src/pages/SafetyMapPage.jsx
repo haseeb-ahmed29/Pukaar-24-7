@@ -127,7 +127,7 @@ export default function SafetyMapPage() {
         <div className="d-flex gap-2">
           <button
             type="button"
-            className="btn btn-outline-primary btn-sm fw-semibold"
+            className="btn btn-outline-primary btn-sm btn-3d fw-semibold"
             onClick={handleDiscoverNearby}
             disabled={discovering}
           >
@@ -136,7 +136,7 @@ export default function SafetyMapPage() {
           </button>
           <button
             type="button"
-            className="btn btn-warning btn-sm fw-bold"
+            className="btn btn-warning btn-sm btn-3d fw-bold"
             onClick={() => {
               setPinCoords(coords);
               setShowHazardModal(true);

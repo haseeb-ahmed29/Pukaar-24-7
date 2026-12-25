@@ -75,7 +75,7 @@ function AppShell() {
   };
 
   return (
-    <div className="app-shell bg-light">
+    <div className="app-shell">
       <TopBar />
       <div className="app-body">
         <Sidebar />

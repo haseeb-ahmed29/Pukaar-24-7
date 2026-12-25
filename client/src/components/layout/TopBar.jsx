@@ -15,14 +15,16 @@ export default function TopBar() {
     setMobileSidebarOpen,
     setStealthActive,
     setFakeCallActive,
+    theme,
+    toggleTheme,
   } = useApp();
   const { isOnline, simulatedOffline, setSimulatedOffline, pendingCount } = useOffline();
   const { connected } = useSocket();
 
   return (
     <header
-      className="bg-white border-bottom sticky-top d-flex align-items-center justify-content-between px-3 gap-2"
-      style={{ height: 60, zIndex: 1050 }}
+      className="pkr-surface border-bottom sticky-top d-flex align-items-center justify-content-between px-3 gap-2"
+      style={{ height: 62, zIndex: 1050 }}
     >
       <div className="d-flex align-items-center gap-2">
         <button
@@ -43,16 +45,16 @@ export default function TopBar() {
         </button>
         <div className="d-flex align-items-center gap-2">
           <span
-            className="rounded-2 d-inline-flex align-items-center justify-content-center bg-danger text-white"
-            style={{ width: 34, height: 34 }}
+            className="rounded-3 d-inline-flex align-items-center justify-content-center bg-danger text-white shadow-sm"
+            style={{ width: 36, height: 36 }}
           >
             <i className="bi bi-shield-fill-exclamation" />
           </span>
           <div className="lh-1">
-            <div className="fw-bold text-dark" style={{ fontSize: '1.02rem' }}>
+            <div className="fw-bold" style={{ fontSize: '1.02rem' }}>
               Pukaar 24/7
             </div>
-            <small className="text-secondary" style={{ fontSize: '0.7rem' }}>
+            <small className="text-body-secondary" style={{ fontSize: '0.7rem' }}>
               by Mehfooz · {portal === 'admin' ? 'Admin' : 'Citizen'}
             </small>
           </div>
@@ -64,18 +66,34 @@ export default function TopBar() {
           className={`badge d-none d-md-inline-flex align-items-center gap-1 ${
             connected && isOnline
               ? 'bg-success-subtle text-success border border-success-subtle'
+              : isOnline
+              ? 'bg-primary-subtle text-primary border border-primary-subtle'
               : 'bg-warning-subtle text-dark border border-warning'
           }`}
         >
           <i className={`bi ${connected && isOnline ? 'bi-broadcast' : 'bi-arrow-repeat'}`} />
-          {isOnline ? (connected ? 'Live' : 'Polling') : 'Offline'}
+          {isOnline ? (connected ? 'Live' : 'Sync') : 'Offline'}
         </span>
+
+        {/* Light / Dark Mode Toggle */}
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-secondary btn-3d"
+          onClick={toggleTheme}
+          title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+          aria-label="Toggle Light or Dark mode"
+        >
+          <i className={`bi ${theme === 'light' ? 'bi-moon-stars-fill' : 'bi-sun-fill text-warning'}`} />
+          <span className="d-none d-xl-inline ms-1">
+            {theme === 'light' ? 'Dark' : 'Light'}
+          </span>
+        </button>
 
         {role === 'citizen' && (
           <>
             <button
               type="button"
-              className={`btn btn-sm ${simulatedOffline ? 'btn-warning' : 'btn-outline-secondary'}`}
+              className={`btn btn-sm btn-3d ${simulatedOffline ? 'btn-warning' : 'btn-outline-secondary'}`}
               onClick={() => setSimulatedOffline((v) => !v)}
               title="Toggle simulated offline mode"
             >
@@ -90,7 +108,7 @@ export default function TopBar() {
 
             <button
               type="button"
-              className="btn btn-sm btn-outline-primary"
+              className="btn btn-sm btn-outline-primary btn-3d"
               onClick={() => setFakeCallActive(true)}
               title="Open discreet Escape Fake Call screen"
             >
@@ -100,7 +118,7 @@ export default function TopBar() {
 
             <button
               type="button"
-              className="btn btn-sm btn-outline-dark"
+              className="btn btn-sm btn-outline-secondary btn-3d"
               onClick={() => setStealthActive(true)}
               title="Switch to discreet Calculator disguise"
             >
@@ -111,17 +129,17 @@ export default function TopBar() {
         )}
 
         {/* Quick Portal Switcher (/citizen <-> /admin) */}
-        <div className="btn-group btn-group-sm d-none d-sm-inline-flex" role="group">
+        <div className="btn-group btn-group-sm" role="group" aria-label="Portal switcher">
           <button
             type="button"
-            className={`btn ${portal === 'citizen' ? 'btn-primary' : 'btn-outline-primary'}`}
+            className={`btn btn-3d ${portal === 'citizen' ? 'btn-primary' : 'btn-outline-primary'}`}
             onClick={() => navigatePortal('citizen')}
           >
             Citizen
           </button>
           <button
             type="button"
-            className={`btn ${portal === 'admin' ? 'btn-danger' : 'btn-outline-danger'}`}
+            className={`btn btn-3d ${portal === 'admin' ? 'btn-danger' : 'btn-outline-danger'}`}
             onClick={() => navigatePortal('admin')}
           >
             Admin
@@ -131,12 +149,12 @@ export default function TopBar() {
         {authUser && (
           <button
             type="button"
-            className="btn btn-sm btn-outline-secondary"
+            className="btn btn-sm btn-outline-secondary btn-3d"
             onClick={logout}
             title={`Signed in as ${authUser.fullName} — Sign Out`}
           >
-            <i className="bi bi-box-arrow-right me-1" />
-            <span className="d-none d-xl-inline">Sign Out</span>
+            <i className="bi bi-box-arrow-right" />
+            <span className="d-none d-xl-inline ms-1">Sign Out</span>
           </button>
         )}
       </div>

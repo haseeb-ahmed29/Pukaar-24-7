@@ -48,9 +48,9 @@ export default function Sidebar() {
       >
         <div>
           {(!sidebarCollapsed || mobileSidebarOpen) && authUser && (
-            <div className="px-2 py-2 mb-2 bg-light border rounded-3 small">
-              <div className="fw-bold text-dark text-truncate">{authUser.fullName}</div>
-              <div className="text-secondary text-truncate" style={{ fontSize: '0.75rem' }}>
+            <div className="pkr-surface-alt px-2 py-2 mb-2 border rounded-3 small">
+              <div className="fw-bold text-truncate">{authUser.fullName}</div>
+              <div className="text-body-secondary text-truncate" style={{ fontSize: '0.75rem' }}>
                 {authUser.callSign ? `Unit ${authUser.callSign} · ` : ''}
                 {authUser.email}
               </div>
@@ -88,7 +88,7 @@ export default function Sidebar() {
         </div>
 
         {(!sidebarCollapsed || mobileSidebarOpen) && (
-          <div className="border-top pt-2 px-2 pb-1 small text-secondary">
+          <div className="border-top pt-2 px-2 pb-1 small text-body-secondary">
             <div className="d-flex justify-content-between align-items-center mb-1">
               <span>Database</span>
               <span
@@ -101,7 +101,7 @@ export default function Sidebar() {
             </div>
             <div className="d-flex justify-content-between align-items-center">
               <span>City</span>
-              <span className="fw-semibold text-dark">Karachi, PK</span>
+              <span className="fw-semibold">Karachi, PK</span>
             </div>
           </div>
         )}
