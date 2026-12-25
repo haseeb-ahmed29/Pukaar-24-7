@@ -25,12 +25,12 @@ export default function TopBar() {
   return (
     <header
       className="pkr-surface border-bottom sticky-top d-flex align-items-center justify-content-between px-3 gap-2"
-      style={{ height: 62, zIndex: 1050 }}
+      style={{ height: 60, zIndex: 1050 }}
     >
-      <div className="d-flex align-items-center gap-2">
+      <div className="d-flex align-items-center gap-2 min-w-0">
         <button
           type="button"
-          className="btn btn-outline-secondary btn-sm d-lg-none"
+          className="btn btn-outline-secondary topbar-control px-2 d-lg-none"
           aria-label="Toggle navigation menu"
           onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
         >
@@ -38,28 +38,29 @@ export default function TopBar() {
         </button>
         <button
           type="button"
-          className="btn btn-outline-secondary btn-sm d-none d-lg-inline-flex"
-          aria-label="Collapse sidebar"
+          className="btn btn-outline-secondary topbar-control px-2 d-none d-lg-inline-flex"
+          aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={sidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
           onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
         >
-          <i className="bi bi-layout-sidebar" />
+          <i className={`bi ${sidebarCollapsed ? 'bi-layout-sidebar-inset' : 'bi-layout-sidebar'}`} />
         </button>
-        <div className="d-flex align-items-center gap-2">
-          <BrandLogo size={36} />
-          <div className="lh-1">
-            <div className="fw-bold" style={{ fontSize: '1.02rem' }}>
+        <div className="d-flex align-items-center gap-2 min-w-0">
+          <BrandLogo size={34} />
+          <div className="lh-1 text-truncate">
+            <div className="fw-bold" style={{ fontSize: '1rem' }}>
               Pukaar 24/7
             </div>
-            <small className="text-body-secondary" style={{ fontSize: '0.7rem' }}>
-              by Mehfooz · {portal === 'admin' ? 'Admin' : 'Citizen'}
+            <small className="text-body-secondary" style={{ fontSize: '0.72rem' }}>
+              by Mehfooz · {portal === 'admin' ? 'Command Center' : 'Citizen'}
             </small>
           </div>
         </div>
       </div>
 
-      <div className="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+      <div className="d-flex align-items-center gap-2 flex-nowrap">
         <span
-          className={`badge d-none d-md-inline-flex align-items-center gap-1 ${
+          className={`badge topbar-control px-2 d-none d-md-inline-flex gap-1 ${
             connected && isOnline
               ? 'bg-success-subtle text-success border border-success-subtle'
               : isOnline
@@ -74,7 +75,7 @@ export default function TopBar() {
         {/* Light / Dark Mode Toggle */}
         <button
           type="button"
-          className="btn btn-sm btn-outline-secondary btn-3d"
+          className="btn btn-outline-secondary topbar-control px-2"
           onClick={toggleTheme}
           title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
           aria-label="Toggle Light or Dark mode"
@@ -89,12 +90,12 @@ export default function TopBar() {
           <>
             <button
               type="button"
-              className={`btn btn-sm btn-3d ${simulatedOffline ? 'btn-warning' : 'btn-outline-secondary'}`}
+              className={`btn topbar-control px-2 ${simulatedOffline ? 'btn-warning' : 'btn-outline-secondary'}`}
               onClick={() => setSimulatedOffline((v) => !v)}
               title="Toggle simulated offline mode"
             >
-              <i className={`bi ${simulatedOffline ? 'bi-wifi-off' : 'bi-wifi'} me-1`} />
-              <span className="d-none d-md-inline">
+              <i className={`bi ${simulatedOffline ? 'bi-wifi-off' : 'bi-wifi'}`} />
+              <span className="d-none d-md-inline ms-1">
                 {simulatedOffline ? 'Offline Sim' : 'Online'}
               </span>
               {pendingCount > 0 && (
@@ -104,38 +105,38 @@ export default function TopBar() {
 
             <button
               type="button"
-              className="btn btn-sm btn-outline-primary btn-3d"
+              className="btn btn-outline-primary topbar-control px-2"
               onClick={() => setFakeCallActive(true)}
               title="Open discreet Escape Fake Call screen"
             >
-              <i className="bi bi-telephone-inbound-fill me-1" />
-              <span className="d-none d-lg-inline">Fake Call</span>
+              <i className="bi bi-telephone-inbound-fill" />
+              <span className="d-none d-lg-inline ms-1">Fake Call</span>
             </button>
 
             <button
               type="button"
-              className="btn btn-sm btn-outline-secondary btn-3d"
+              className="btn btn-outline-secondary topbar-control px-2"
               onClick={() => setStealthActive(true)}
               title="Switch to discreet Calculator disguise"
             >
-              <i className="bi bi-calculator me-1" />
-              <span className="d-none d-lg-inline">Stealth</span>
+              <i className="bi bi-calculator" />
+              <span className="d-none d-lg-inline ms-1">Stealth</span>
             </button>
           </>
         )}
 
-        {/* Quick Portal Switcher (/citizen <-> /admin) */}
-        <div className="btn-group btn-group-sm" role="group" aria-label="Portal switcher">
+        {/* Flush Uniform Portal Switcher (/citizen <-> /admin) */}
+        <div className="btn-group topbar-switcher" role="group" aria-label="Portal switcher">
           <button
             type="button"
-            className={`btn btn-3d ${portal === 'citizen' ? 'btn-primary' : 'btn-outline-primary'}`}
+            className={`btn px-3 ${portal === 'citizen' ? 'btn-primary' : 'btn-outline-primary'}`}
             onClick={() => navigatePortal('citizen')}
           >
             Citizen
           </button>
           <button
             type="button"
-            className={`btn btn-3d ${portal === 'admin' ? 'btn-danger' : 'btn-outline-danger'}`}
+            className={`btn px-3 ${portal === 'admin' ? 'btn-danger' : 'btn-outline-danger'}`}
             onClick={() => navigatePortal('admin')}
           >
             Admin
@@ -145,7 +146,7 @@ export default function TopBar() {
         {authUser && (
           <button
             type="button"
-            className="btn btn-sm btn-outline-secondary btn-3d"
+            className="btn btn-outline-secondary topbar-control px-2"
             onClick={logout}
             title={`Signed in as ${authUser.fullName} — Sign Out`}
           >

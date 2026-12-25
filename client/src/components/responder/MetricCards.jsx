@@ -36,16 +36,16 @@ export default function MetricCards({ metrics }) {
   ];
 
   return (
-    <div className="row g-3 mb-3">
+    <div className="row g-3 mb-4">
       {cards.map((c) => (
         <div key={c.label} className="col-6 col-xl-3">
-          <div className={`card h-100 border-0 border-top border-4 ${c.border}`}>
-            <div className="card-body py-3">
+          <div className={`card h-100 border-top border-3 ${c.border}`}>
+            <div className="card-body p-3 p-md-4">
               <div className="d-flex justify-content-between align-items-start">
                 <div className="small fw-semibold text-body-secondary">{c.label}</div>
                 <i className={`bi ${c.icon} fs-5 ${c.text}`} />
               </div>
-              <div className={`display-6 fw-bold mt-1 mb-0 ${c.text}`}>{c.value}</div>
+              <div className={`fs-2 fw-bold mt-2 mb-1 ${c.text}`}>{c.value}</div>
               <div className="small text-body-secondary">{c.sub}</div>
             </div>
           </div>

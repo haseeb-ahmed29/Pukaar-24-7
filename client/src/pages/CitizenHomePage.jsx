@@ -96,13 +96,13 @@ export default function CitizenHomePage() {
   };
 
   return (
-    <div className="container-fluid px-0 pkr-animate-in" style={{ maxWidth: 1040 }}>
+    <div className="container-fluid px-0 pkr-animate-in" style={{ maxWidth: 1080 }}>
       <OfflineBanner />
 
       {/* 1-Tap Pakistan Quick Helplines Bar */}
-      <div className="card border shadow-sm mb-3">
+      <div className="card mb-3">
         <div className="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <div className="small fw-bold text-secondary">
+          <div className="small fw-bold text-body-secondary">
             <i className="bi bi-telephone-forward-fill text-danger me-1" />
             Pakistan Quick Helplines:
           </div>
@@ -118,7 +118,7 @@ export default function CitizenHomePage() {
       </div>
 
       {/* Automatic Live GPS & ICE Status Strip */}
-      <div className="card border shadow-sm mb-3">
+      <div className="card mb-4">
         <div className="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div className="d-flex align-items-center gap-2 flex-wrap">
             <span
@@ -170,8 +170,8 @@ export default function CitizenHomePage() {
         </div>
       </div>
 
-      {/* NEW: "Main Is Mushkil Mein Hoon" Smart Emergency Dropdown + Custom Input */}
-      <div className="card border border-2 border-danger shadow-sm mb-4">
+      {/* "Main Is Mushkil Mein Hoon" Smart Emergency Dropdown + Custom Input */}
+      <div className="card border-danger mb-4">
         <div className="card-header bg-danger text-white py-2 px-3 d-flex justify-content-between align-items-center">
           <div className="fw-bold">
             <i className="bi bi-exclamation-octagon-fill me-2" />
@@ -262,7 +262,7 @@ export default function CitizenHomePage() {
       />
 
       {/* Secondary Quick Actions */}
-      <div className="row g-2 mt-3">
+      <div className="row g-3 mt-2">
         <div className="col-6 col-md-3">
           <button
             type="button"

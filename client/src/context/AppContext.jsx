@@ -49,12 +49,16 @@ export function AppProvider({ children }) {
 
   const role = portal === 'admin' ? 'responder' : 'citizen';
 
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
   const showToast = useCallback((message, variant = 'primary') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev.slice(-3), { id, message, variant }]);
+    setToasts((prev) => [...prev.slice(-2), { id, message, variant }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4200);
+    }, 4500);
   }, []);
 
   const navigatePortal = useCallback((nextPortal) => {
@@ -181,6 +185,7 @@ export function AppProvider({ children }) {
         setActiveIncident,
         toasts,
         showToast,
+        dismissToast,
         health,
         theme,
         toggleTheme,

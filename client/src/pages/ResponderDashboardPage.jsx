@@ -45,7 +45,6 @@ export default function ResponderDashboardPage() {
       ]);
       const nextIncidents = iRes.incidents || [];
 
-      // Trigger siren on newly arrived active SOS even during REST polling (Vercel serverless)
       if (knownIncidentIdsRef.current !== null && statusFilter === 'all' && !search.trim()) {
         const fresh = nextIncidents.find(
           (inc) => inc.status === 'active' && !knownIncidentIdsRef.current.has(inc._id)
@@ -74,7 +73,7 @@ export default function ResponderDashboardPage() {
     } catch {
       // keep polling resilient
     }
-  }, [statusFilter, search]);
+  }, [statusFilter, search, muted, showToast]);
 
   useEffect(() => {
     loadDashboard();
@@ -172,7 +171,7 @@ export default function ResponderDashboardPage() {
 
   return (
     <div className="container-fluid px-0 pkr-animate-in">
-      {/* Pulsing Red Live SOS Banner + Acknowledge/Silence */}
+      {/* Pulsing Red Live SOS Banner */}
       {liveAlert && (
         <div
           className="alert alert-danger d-flex flex-wrap align-items-center justify-content-between gap-2 shadow-sm mb-3 pkr-alert-pulse"
@@ -186,14 +185,14 @@ export default function ResponderDashboardPage() {
           </div>
           <div className="d-flex gap-2">
             {alarmRinging && (
-              <button type="button" className="btn btn-sm btn-warning fw-bold" onClick={silenceAlarm}>
+              <button type="button" className="btn btn-sm btn-warning btn-3d fw-bold" onClick={silenceAlarm}>
                 <i className="bi bi-volume-mute-fill me-1" />
                 Acknowledge &amp; Silence Alarm
               </button>
             )}
             <button
               type="button"
-              className="btn btn-sm btn-danger"
+              className="btn btn-sm btn-danger btn-3d"
               onClick={() => {
                 silenceAlarm();
                 setSelected(liveAlert);
@@ -216,12 +215,13 @@ export default function ResponderDashboardPage() {
         </div>
       )}
 
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      {/* Header Row */}
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-          <h1 className="h4 fw-bold mb-0">Responder Command Center</h1>
-          <small className="text-body-secondary">
+          <h1 className="h4 fw-bold mb-1">Responder Command Center</h1>
+          <div className="small text-body-secondary">
             Real-time auto-prioritized dispatch triage · Live GPS beacon tracking
-          </small>
+          </div>
         </div>
         <div className="d-flex gap-2 flex-wrap">
           {alarmRinging && (
@@ -252,82 +252,80 @@ export default function ResponderDashboardPage() {
 
       <MetricCards metrics={metrics} />
 
-      <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
-        <div className="btn-group btn-group-sm flex-wrap" role="group">
-          {['all', 'active', 'dispatched', 'en_route', 'arrived', 'resolved'].map((st) => (
-            <button
-              key={st}
-              type="button"
-              className={`btn ${statusFilter === st ? 'btn-primary' : 'btn-outline-secondary'}`}
-              onClick={() => setStatusFilter(st)}
-            >
-              {st === 'all' ? 'All' : st.replace('_', ' ').toUpperCase()}
-            </button>
-          ))}
+      {/* Clean Filter & Search Toolbar */}
+      <div className="card mb-3">
+        <div className="card-body py-2 px-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+          <div className="d-flex flex-wrap gap-1" role="group">
+            {['all', 'active', 'dispatched', 'en_route', 'arrived', 'resolved'].map((st) => (
+              <button
+                key={st}
+                type="button"
+                className={`btn btn-sm ${statusFilter === st ? 'btn-primary' : 'btn-outline-secondary'}`}
+                onClick={() => setStatusFilter(st)}
+              >
+                {st === 'all' ? 'All Incidents' : st.replace('_', ' ').toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <input
+            type="search"
+            className="form-control form-control-sm"
+            style={{ maxWidth: 280 }}
+            placeholder="Search code, citizen, or area..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </div>
-        <input
-          type="search"
-          className="form-control form-control-sm"
-          style={{ maxWidth: 260 }}
-          placeholder="Search code, citizen, or area..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
       </div>
 
-      <div className="row g-3">
-        <div className={selected ? 'col-12 col-xl-8' : 'col-12'}>
-          <TriageTable
-            incidents={incidents}
-            selectedId={selected?._id}
-            onSelect={(inc) => {
-              silenceAlarm();
-              setSelected(inc);
-            }}
-          />
+      {/* Full-Width Triage Table */}
+      <TriageTable
+        incidents={incidents}
+        selectedId={selected?._id}
+        onSelect={(inc) => {
+          silenceAlarm();
+          setSelected(inc);
+        }}
+      />
 
-          {showMap && (
-            <div className="card border shadow-sm mt-3">
-              <div className="card-header fw-semibold py-2 d-flex justify-content-between">
-                <span>
-                  <i className="bi bi-radar text-danger me-2" />
-                  Live Dispatch Map (Pulsing Red SOS · Blue Safe Havens · Yellow Hazards)
-                </span>
-                <span className="badge pkr-surface-alt border">
-                  {incidents.filter((i) => i.status === 'active').length} Open SOS
-                </span>
-              </div>
-              <div className="card-body p-2">
-                <SafetyMap
-                  center={[24.8607, 67.035]}
-                  zoom={12}
-                  height={340}
-                  safeHavens={safeHavens}
-                  hazards={hazards}
-                  incidents={incidents}
-                  showSosMarkers
-                  onSelectIncident={(inc) => {
-                    silenceAlarm();
-                    setSelected(inc);
-                  }}
-                />
-              </div>
-            </div>
-          )}
-        </div>
-
-        {selected && (
-          <div className="col-12 col-xl-4 pkr-animate-in">
-            <IncidentDrawer
-              incident={selected}
-              units={units}
-              onClose={() => setSelected(null)}
-              onAssign={handleAssign}
-              onTransition={handleTransition}
+      {/* Full-Width Live Dispatch Map */}
+      {showMap && (
+        <div className="card mt-4">
+          <div className="card-header py-3 px-4 fw-semibold d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>
+              <i className="bi bi-radar text-danger me-2" />
+              Live Dispatch Map (Pulsing Red SOS · Blue Safe Havens · Yellow Hazards)
+            </span>
+            <span className="badge pkr-surface-alt border">
+              {incidents.filter((i) => i.status === 'active').length} Open SOS
+            </span>
+          </div>
+          <div className="card-body p-3">
+            <SafetyMap
+              center={[24.8607, 67.035]}
+              zoom={12}
+              height={360}
+              safeHavens={safeHavens}
+              hazards={hazards}
+              incidents={incidents}
+              showSosMarkers
+              onSelectIncident={(inc) => {
+                silenceAlarm();
+                setSelected(inc);
+              }}
             />
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Slide-Over Offcanvas Incident Detail Drawer */}
+      <IncidentDrawer
+        incident={selected}
+        units={units}
+        onClose={() => setSelected(null)}
+        onAssign={handleAssign}
+        onTransition={handleTransition}
+      />
     </div>
   );
 }
